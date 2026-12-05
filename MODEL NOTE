@@ -1,0 +1,32 @@
+# Sizwe Coffee Power BI Model Note
+
+## Facts and dimensions
+
+The model uses three fact tables: Sales at order-line level, AR Ledger at
+invoice level, and Reps Visits at visit level. Customers, Products, Reps,
+and Calendar are shared dimensions where applicable. Active relationships
+filter in one direction, from the one side to the many side.
+
+Sales Orders supplies customer, rep, and order date to Sales through a
+Power Query merge on order ID. Trade Promotions was kept out of the loaded
+model because the report does not analyse promotion activity.
+
+## Sales and receivables
+
+The invoice ledger and sales orders have no shared invoice-to-order key.
+Sales and receivables can be compared by customer, channel, and reporting
+period through shared dimensions. Invoice balances cannot be assigned to
+individual orders or products from the supplied data. Unfiltered revenue
+and invoiced value each reconcile to R921,000,020.82.
+
+## Reporting dates and relationships
+
+Calendar uses a July–June financial year and filters sales by order date,
+receivables by invoice date, and visits by visit date. The as-at date and
+ageing bucket tables are disconnected so the ageing measure can reconstruct
+which invoices were open on the selected date.
+
+Reps links directly to Sales and Reps Visits so sales are attributed to the
+rep on the order and visits to the rep who made them. If assigned rep and
+visiting rep were both needed in a future report, I would model them as
+separate roles with distinct labels.
